@@ -8,21 +8,62 @@
     <style>
       * { box-sizing: border-box; }
       html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #101611; color: #eaf0e4; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
-      body { display: grid; grid-template-rows: auto 1fr auto; padding: 10px; gap: 9px; }
+      body { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; padding: 10px; gap: 9px; }
       .game-top, .game-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; color: #aab8a5; font-size: 11px; }
       .game-top strong { color: #c6f18c; letter-spacing: .12em; font-size: 10px; }
       #status { color: #aab8a5; }
       #status.error { color: #ff9a8f; }
       #game-frame { min-height: 0; position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid #354337; border-radius: 9px; background: #080d09; }
-      canvas.emscripten { display: block; width: 100%; height: 100%; object-fit: contain; outline: none; image-rendering: auto; }
+      canvas.emscripten { display: block; width: 100%; height: 100%; object-fit: contain; outline: none; image-rendering: auto; touch-action: none; }
       .game-bottom kbd { border: 1px solid #465447; border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; color: #d7e5cd; background: #1b261d; font: inherit; }
       #fullscreen { border: 1px solid #465447; border-radius: 5px; padding: 5px 8px; color: #d7e5cd; background: #1b261d; cursor: pointer; }
-      @media (max-width: 560px) { body { padding: 5px; gap: 5px; } .game-top, .game-bottom { font-size: 9px; } .game-bottom .desktop-hint { display: none; } }
+      #touch-controls { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 8px; border: 1px solid #354337; border-radius: 10px; background: #151f18; user-select: none; -webkit-user-select: none; touch-action: none; }
+      .control-cluster { display: grid; grid-template-columns: repeat(3, 43px); grid-template-rows: repeat(2, 43px); gap: 5px; }
+      .control-actions { display: grid; grid-template-columns: repeat(2, minmax(54px, 1fr)); gap: 6px; flex: 1; }
+      .touch-button { min-width: 0; min-height: 42px; border: 1px solid #465447; border-bottom-width: 2px; border-radius: 8px; color: #e4efd9; background: #223025; font: 700 12px/1 ui-sans-serif, system-ui, sans-serif; touch-action: none; }
+      .touch-button:active, .touch-button.active { border-color: #b8ef71; color: #101611; background: #b8ef71; }
+      .control-cluster .touch-button { font-size: 18px; }
+      .control-cluster [data-key="w"] { grid-column: 2; grid-row: 1; }
+      .control-cluster [data-key="a"] { grid-column: 1; grid-row: 2; }
+      .control-cluster [data-key="s"] { grid-column: 2; grid-row: 2; }
+      .control-cluster [data-key="d"] { grid-column: 3; grid-row: 2; }
+      .control-actions .touch-button { font-size: 10px; }
+      .touch-hint { grid-column: 1 / -1; color: #9bab95; text-align: center; font-size: 9px; }
+      @media (max-width: 560px), (pointer: coarse) {
+        body { padding: 5px; gap: 5px; }
+        .game-top, .game-bottom { font-size: 9px; }
+        .game-bottom .desktop-hint { display: none; }
+        #touch-controls { display: flex; }
+        .control-cluster { grid-template-columns: repeat(3, 39px); grid-template-rows: repeat(2, 39px); gap: 4px; }
+        .touch-button { min-height: 39px; }
+        .control-actions { gap: 4px; }
+        .control-actions .touch-button { min-height: 37px; padding: 0 4px; }
+      }
+      @media (max-width: 350px) { #touch-controls { gap: 6px; padding: 5px; } .control-cluster { grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(2, 34px); } .touch-button { min-height: 34px; } }
     </style>
   </head>
   <body>
     <header class="game-top"><strong>RAYCASTER / C99 → WASM</strong><span id="status">Preparing WebAssembly…</span></header>
     <main id="game-frame"><canvas class="emscripten" id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas></main>
+    <section id="touch-controls" aria-label="Touch game controls">
+      <div class="control-cluster" aria-label="Movement">
+        <button class="touch-button" data-key="w" aria-label="Move forward">↑</button>
+        <button class="touch-button" data-key="a" aria-label="Strafe left">←</button>
+        <button class="touch-button" data-key="s" aria-label="Move backward">↓</button>
+        <button class="touch-button" data-key="d" aria-label="Strafe right">→</button>
+      </div>
+      <div class="control-actions">
+        <button class="touch-button" data-key="ArrowLeft" aria-label="Rotate left">↶ Rotate</button>
+        <button class="touch-button" data-key="ArrowRight" aria-label="Rotate right">Rotate ↷</button>
+        <button class="touch-button" data-tap-key="m">Map / Play</button>
+        <button class="touch-button" data-tap-key="h">Help</button>
+        <button class="touch-button" data-tap-key="F5">Save</button>
+        <button class="touch-button" data-tap-key="F9">Load</button>
+        <button class="touch-button active" data-tool="place" aria-pressed="true">+ Wall</button>
+        <button class="touch-button" data-tool="remove" aria-pressed="false">− Wall</button>
+        <span class="touch-hint" id="touch-hint">Select a wall tool, then tap a cell in map mode.</span>
+      </div>
+    </section>
     <footer class="game-bottom"><span class="desktop-hint"><kbd>W A S D</kbd> move · <kbd>← →</kbd> rotate · <kbd>M</kbd> editor · <kbd>H</kbd> help</span><span>Map changes are saved in this browser.</span><button id="fullscreen" type="button">Fullscreen</button></footer>
     <script>
       var statusNode = document.getElementById("status");
@@ -47,6 +88,85 @@
       });
       document.getElementById("game-frame").addEventListener("pointerdown", function () {
         Module.canvas.focus();
+      });
+      var activeKeys = new Set();
+      var selectedTool = "place";
+      var touchHint = document.getElementById("touch-hint");
+      var keyCodes = { w: 87, a: 65, s: 83, d: 68, m: 77, h: 72, ArrowLeft: 37, ArrowRight: 39, F5: 116, F9: 120 };
+      function keyEvent(key, type) {
+        var code = key.length === 1 ? "Key" + key.toUpperCase() : key;
+        var event = new KeyboardEvent(type, { key: key, code: code, bubbles: true, cancelable: true });
+        Object.defineProperty(event, "keyCode", { get: function () { return keyCodes[key] || 0; } });
+        Object.defineProperty(event, "which", { get: function () { return keyCodes[key] || 0; } });
+        window.dispatchEvent(event);
+      }
+      function tapKey(key) {
+        keyEvent(key, "keydown");
+        window.setTimeout(function () { keyEvent(key, "keyup"); }, 90);
+        Module.canvas.focus();
+      }
+      document.querySelectorAll("[data-key]").forEach(function (button) {
+        var key = button.getAttribute("data-key");
+        function down(event) {
+          event.preventDefault();
+          if (activeKeys.has(key)) return;
+          activeKeys.add(key);
+          button.classList.add("active");
+          if (button.setPointerCapture && event.pointerId !== undefined) {
+            try { button.setPointerCapture(event.pointerId); } catch (captureError) { /* Synthetic test events may not own a pointer. */ }
+          }
+          keyEvent(key, "keydown");
+          Module.canvas.focus();
+        }
+        function up(event) {
+          if (event) event.preventDefault();
+          if (!activeKeys.has(key)) return;
+          activeKeys.delete(key);
+          button.classList.remove("active");
+          keyEvent(key, "keyup");
+        }
+        button.addEventListener("pointerdown", down);
+        button.addEventListener("pointerup", up);
+        button.addEventListener("pointercancel", up);
+        button.addEventListener("lostpointercapture", up);
+        button.addEventListener("contextmenu", function (event) { event.preventDefault(); });
+      });
+      document.querySelectorAll("[data-tap-key]").forEach(function (button) {
+        button.addEventListener("click", function () { tapKey(button.getAttribute("data-tap-key")); });
+      });
+      document.querySelectorAll("[data-tool]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          selectedTool = button.getAttribute("data-tool");
+          document.querySelectorAll("[data-tool]").forEach(function (item) {
+            item.classList.toggle("active", item === button);
+            item.setAttribute("aria-pressed", String(item === button));
+          });
+          touchHint.textContent = selectedTool === "place" ? "Place wall: switch to map mode, then tap a cell." : "Remove wall: switch to map mode, then tap a cell.";
+        });
+      });
+      var mouseReleaseTimer = 0;
+      Module.canvas.addEventListener("pointerup", function (event) {
+        if (event.pointerType !== "touch") return;
+        var rect = Module.canvas.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) return;
+        var button = selectedTool === "place" ? 0 : 2;
+        var mouseOptions = { bubbles: true, cancelable: true, clientX: event.clientX, clientY: event.clientY, button: button, buttons: 0 };
+        if (mouseReleaseTimer) window.clearTimeout(mouseReleaseTimer);
+        Module.canvas.dispatchEvent(new MouseEvent("mouseup", Object.assign({}, mouseOptions, { button: button })));
+        Module.canvas.dispatchEvent(new MouseEvent("mousemove", mouseOptions));
+        Module.canvas.dispatchEvent(new MouseEvent("mousedown", Object.assign({}, mouseOptions, { buttons: button === 0 ? 1 : 2 })));
+        mouseReleaseTimer = window.setTimeout(function () {
+          Module.canvas.dispatchEvent(new MouseEvent("mouseup", mouseOptions));
+          mouseReleaseTimer = 0;
+        }, 90);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "F5" || event.key === "F9") event.preventDefault();
+      }, true);
+      window.addEventListener("blur", function () {
+        activeKeys.forEach(function (key) { keyEvent(key, "keyup"); });
+        activeKeys.clear();
+        document.querySelectorAll("[data-key]").forEach(function (button) { button.classList.remove("active"); });
       });
     </script>
     {{{ SCRIPT }}}

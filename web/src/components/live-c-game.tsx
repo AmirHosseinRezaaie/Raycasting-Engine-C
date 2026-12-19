@@ -25,7 +25,7 @@ export function LiveCGame({ language }: { language: "fa" | "en" }) {
         />
       </div>
       <div className="live-c-game-footer">
-        <span>{fa ? "برای کنترل بازی، ابتدا روی تصویر کلیک کن." : "Click inside the game to focus keyboard controls."}</span>
+        <span>{fa ? "کامپیوتر: کلیک روی بازی برای کنترل صفحه‌کلید · موبایل: دکمه‌های لمسی زیر بازی" : "Desktop: click the game to focus keyboard · Mobile: use the touch pad below the game"}</span>
         <span className="live-c-game-keys"><kbd>W A S D</kbd> <kbd>← →</kbd> <kbd>M</kbd> <kbd>H</kbd></span>
       </div>
       <a className="live-c-game-open" href={`${basePath}/game/raycaster.html`} target="_blank" rel="noreferrer">

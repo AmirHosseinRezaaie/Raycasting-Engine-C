@@ -33,16 +33,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Emscripten
-        uses: mymindstorm/setup-emsdk@v14
-        with:
-          version: 4.0.15
-          actions-cache-folder: emsdk-cache
+        uses: actions/checkout@v7
 
       - name: Build the native C engine for the browser
         run: |
+          mkdir -p .tools
+          git clone --depth 1 --branch 4.0.15 https://github.com/emscripten-core/emsdk.git .tools/emsdk
+          ./.tools/emsdk/emsdk install 4.0.15
+          ./.tools/emsdk/emsdk activate 4.0.15
+          source ./.tools/emsdk/emsdk_env.sh
           cmake --version
           ninja --version
           emcmake cmake -S . -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -57,14 +56,12 @@ jobs:
           test -s web/public/game/raycaster.data
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: web/package-lock.json
 
       - name: Install dependencies
         working-directory: web
@@ -89,7 +86,7 @@ jobs:
         run: npm run build
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: web/out
 
@@ -102,4 +99,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

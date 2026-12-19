@@ -1,18 +1,21 @@
 <div align="center">
 
-<img src="web/public/images/engine-play-mode.png" alt="Raycasting Engine — real first-person game capture" width="100%" />
+<br />
 
-# RAYCASTING ENGINE / C
+<sub>✳ &nbsp; COMPUTER GRAPHICS · REAL-TIME RENDERING · C PROGRAMMING</sub>
 
-### A 2D grid. A handful of rays. A world you can walk through.
+# RAYCASTING<br/>ENGINE <sup> / C </sup>
 
-**A first-person raycasting engine built from scratch with C99 + raylib.**
+### A tiny 2D map. A beam of mathematics. A world in 3D.
+
+An old-school first-person raycaster, built from the ground up with **C99 + raylib** —
+then brought to the browser with **WebAssembly**.
 
 <br />
 
-[![PLAY THE C GAME IN YOUR BROWSER](https://img.shields.io/badge/▶%20PLAY%20THE%20REAL%20C%20GAME%20IN%20YOUR%20BROWSER-b8ef71?style=for-the-badge&labelColor=172116)](https://amirhosseinrezaaie.github.io/Raycasting-Engine-C/#stage-5)
+[![PLAY THE REAL C GAME](https://img.shields.io/badge/▶%20PLAY%20THE%20REAL%20C%20GAME-b8ef71?style=for-the-badge&labelColor=172116)](https://amirhosseinrezaaie.github.io/Raycasting-Engine-C/#stage-5)
 
-[Live Showcase](https://amirhosseinrezaaie.github.io/Raycasting-Engine-C/) · [Source Code](https://github.com/AmirHosseinRezaaie/Raycasting-Engine-C) · [Issues](https://github.com/AmirHosseinRezaaie/Raycasting-Engine-C/issues)
+[Explore the interactive story](https://amirhosseinrezaaie.github.io/Raycasting-Engine-C/) &nbsp;·&nbsp; [Browse the source](https://github.com/AmirHosseinRezaaie/Raycasting-Engine-C) &nbsp;·&nbsp; [Report an issue](https://github.com/AmirHosseinRezaaie/Raycasting-Engine-C/issues)
 
 <br />
 
@@ -21,11 +24,17 @@
 ![WebAssembly](https://img.shields.io/badge/Browser-WebAssembly-654ff0?style=flat-square&logo=webassembly&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-202a23?style=flat-square&logo=github)
 
+<br />
+
+| &nbsp; 24 × 24 WORLD &nbsp; | &nbsp; DDA RAY TRAVERSAL &nbsp; | &nbsp; PLAYABLE C / WASM &nbsp; |
+|:---:|:---:|:---:|
+| A hand-built grid maze | One ray per screen column | Same C source, in your browser |
+
 </div>
 
 ---
 
-## Don't just watch it. Play it.
+## From grid cells to a first-person world
 
 This repository contains a native C game — and now the **same C engine can run in your browser**.
 
@@ -48,6 +57,8 @@ The live experience compiles the project's C sources and raylib for WebAssembly 
 | Left / right click | Place / remove walls in the editor |
 | `F5` / `F9` | Save / load the map |
 | `H` | Toggle the help overlay |
+
+On phones and touch screens, use the on-screen directional pad to move and the rotation buttons to turn. The map/play, help, save/load and place/remove-wall controls are available beside it. In map-edit mode, choose a wall tool and tap a map cell.
 
 **Your map edits are stored in the browser** using its local persistent storage. They remain on that browser and device; they are not uploaded to a server.
 
@@ -106,7 +117,7 @@ The bilingual website is a visual journey through the renderer, with scroll-driv
 | **Live C game** | The actual C engine compiled to WebAssembly — playable in the page. |
 | **Real game gallery** | Desktop captures, map editor and in-game controls. |
 
-> The parameter sliders and prediction panel are a separate TypeScript/Canvas teaching lab. The playable game above them is the C/WebAssembly build.
+> The interactive controls in this chapter operate the compiled C/WebAssembly game itself. The explanatory ray diagrams in earlier chapters are visual teaching aids.
 
 ## Engine features
 

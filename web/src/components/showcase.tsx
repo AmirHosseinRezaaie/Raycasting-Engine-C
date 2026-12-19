@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowDown, ArrowUpRight, Activity, Check,
   Compass, Cpu, Globe2, Layers3, Moon,
-  RotateCcw, ScanLine, SlidersHorizontal, Sparkles, Sun, Terminal, Zap,
+  ScanLine, Sun, Terminal,
 } from "lucide-react";
 import { content, type Language, type Theme } from "@/lib/content";
 import { RaycastScene, type RenderSettings } from "@/components/raycast-scene";
@@ -14,31 +14,11 @@ import { LiveCGame } from "@/components/live-c-game";
 
 const defaultSettings: RenderSettings = { fov: 68, rays: 160, speed: 1.15, shading: true, minimap: true };
 
-function predictScenario(prompt: string, settings: RenderSettings, language: Language) {
-  const text = prompt.toLowerCase();
-  const fa = language === "fa";
-  const notes: string[] = [];
-  if (settings.fov >= 78) notes.push(fa ? "میدان دید بازتر، فضای بیشتری از راهرو را نشان می‌دهد و دیوارهای کناری باریک‌تر دیده می‌شوند." : "A wider field of view reveals more of each corridor, while side walls appear narrower.");
-  else if (settings.fov <= 58) notes.push(fa ? "میدان دید محدودتر، حس زوم بیشتری ایجاد می‌کند و بخش کمتری از محیط دیده می‌شود." : "A narrower field of view creates a zoomed-in feel and reveals less of the surroundings.");
-  else notes.push(fa ? "میدان دید فعلی تعادل خوبی بین فضای قابل مشاهده و اندازه‌ی دیوارها دارد." : "The current field of view balances visible space and wall scale.");
-  if (settings.rays >= 220) notes.push(fa ? "تراکم بالای پرتوها نوارهای تصویر را ریزتر می‌کند و حرکت دیوارها نرم‌تر به نظر می‌رسد." : "Higher ray density creates finer wall stripes and a smoother-looking image.");
-  else if (settings.rays <= 100) notes.push(fa ? "تراکم پایین پرتوها ظاهر پیکسلی‌تری می‌سازد و هزینه‌ی رسم کمتری دارد." : "Lower ray density creates a chunkier retro look and requires less drawing work.");
-  else notes.push(fa ? "تراکم فعلی پرتوها برای نمایش روان و حفظ حس رترو متعادل است." : "The current ray density balances visual smoothness and a retro look.");
-  if (settings.speed >= 1.8) notes.push(fa ? "سرعت بالاتر، جابه‌جایی سریع‌تری می‌دهد؛ در راهروهای باریک کنترل دشوارتر می‌شود." : "Higher movement speed makes traversal faster, but tighter corridors become harder to navigate.");
-  if (settings.shading) notes.push(fa ? "سایه‌روشن فعال، با کاهش روشنایی دیوارهای دورتر، عمق بیشتری القا می‌کند." : "Shading adds depth by reducing the brightness of distant walls.");
-  if (/تاریک|نور|dark|light/.test(text)) notes.push(fa ? "با توجه به سناریوی نورپردازی، روشنایی دیوارها را هنگام مقایسه‌ی فاصله‌های نزدیک و دور بررسی کن." : "For your lighting scenario, compare the brightness of near and distant wall hits.");
-  if (/سرعت|روان|performance|fast|smooth/.test(text)) notes.push(fa ? "برای اولویت سرعت، تراکم پرتوها را در بازه‌ی متوسط نگه دار و تغییرات را روی دستگاه مقصد بسنج." : "For a speed-first setup, keep ray density moderate and benchmark on the target device.");
-  if (/راهرو|دید|corridor|wide|view/.test(text)) notes.push(fa ? "برای راهروهای بازتر، میدان دید را کمی افزایش بده و اثر کشیدگی دیوارها را هم بررسی کن." : "For wider-feeling corridors, increase the field of view gradually and watch for wall stretching.");
-  return notes;
-}
-
 export function Showcase() {
   const [language, setLanguage] = useState<Language>("fa");
   const [theme, setTheme] = useState<Theme>("dark");
   const [activeStage, setActiveStage] = useState(0);
-  const [settings, setSettings] = useState(defaultSettings);
-  const [prompt, setPrompt] = useState("");
-  const [prediction, setPrediction] = useState<string[] | null>(null);
+  const settings = defaultSettings;
   const copy = content[language];
   const isFa = language === "fa";
   const stageCount = copy.stages.length;
@@ -82,24 +62,6 @@ export function Showcase() {
     ...copy.stages.map((stage, index) => ({ label: copy.nav[index + 1], href: `#${stage.id}` })),
     { label: copy.nav[6], href: "#creator" },
   ], [copy]);
-
-  const updateSetting = <K extends keyof RenderSettings>(key: K, value: RenderSettings[K]) => {
-    setSettings((current) => ({ ...current, [key]: value }));
-    setPrediction(null);
-  };
-
-  const resetSettings = () => {
-    setSettings(defaultSettings);
-    setPrediction(null);
-  };
-
-  const runPrediction = () => {
-    if (!prompt.trim()) {
-      setPrediction([copy.lab.empty]);
-      return;
-    }
-    setPrediction(predictScenario(prompt, settings, language));
-  };
 
   const activeStageNumber = Math.max(1, Math.min(stageCount, activeStage));
 
@@ -186,41 +148,7 @@ export function Showcase() {
                 </ul>
 
                 {index === 4 && (
-                  <>
                   <LiveCGame language={language} />
-                  <div className="playground-panel">
-                    <div className="playground-heading"><SlidersHorizontal size={17} /><strong>{copy.lab.title}</strong><button onClick={resetSettings} className="reset-button"><RotateCcw size={13} />{copy.lab.reset}</button></div>
-                    <div className="range-grid">
-                      <label className="range-control">
-                        <span>{copy.lab.fov}<output>{settings.fov}°</output></span>
-                        <input type="range" min="48" max="100" value={settings.fov} onChange={(event) => updateSetting("fov", Number(event.target.value))} />
-                      </label>
-                      <label className="range-control">
-                        <span>{copy.lab.rays}<output>{settings.rays}</output></span>
-                        <input type="range" min="64" max="320" step="8" value={settings.rays} onChange={(event) => updateSetting("rays", Number(event.target.value))} />
-                      </label>
-                      <label className="range-control">
-                        <span>{copy.lab.speed}<output>{settings.speed.toFixed(2)}×</output></span>
-                        <input type="range" min="0.5" max="2.5" step="0.05" value={settings.speed} onChange={(event) => updateSetting("speed", Number(event.target.value))} />
-                      </label>
-                    </div>
-                    <div className="toggle-row">
-                      <label className="toggle-control"><input type="checkbox" checked={settings.shading} onChange={(event) => updateSetting("shading", event.target.checked)} /><span className="toggle-track" /><span>{copy.lab.shading}</span></label>
-                      <label className="toggle-control"><input type="checkbox" checked={settings.minimap} onChange={(event) => updateSetting("minimap", event.target.checked)} /><span className="toggle-track" /><span>{copy.lab.minimap}</span></label>
-                    </div>
-                    <div className="prompt-divider" />
-                    <label className="prompt-label" htmlFor="scenario-prompt"><Sparkles size={16} />{copy.lab.promptTitle}</label>
-                    <textarea id="scenario-prompt" value={prompt} onChange={(event) => { setPrompt(event.target.value); setPrediction(null); }} placeholder={copy.lab.promptPlaceholder} rows={3} />
-                    <button className="analyze-button" onClick={runPrediction}><Zap size={15} />{copy.lab.predict}</button>
-                    {prediction && (
-                      <div className="prediction-result" aria-live="polite">
-                        <div className="prediction-title"><Activity size={15} />{copy.lab.predictionLabel}</div>
-                        <ul>{prediction.map((item, itemIndex) => <li key={`${itemIndex}-${item.slice(0, 12)}`}>{item}</li>)}</ul>
-                        <p>{copy.lab.predictionNote}</p>
-                      </div>
-                    )}
-                  </div>
-                  </>
                 )}
 
                 {index === 4 && <RealGameShowcase copy={copy.lab.actualGame} />}
