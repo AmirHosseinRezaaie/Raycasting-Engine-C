@@ -9,6 +9,7 @@ import {
 import { content, type Language, type Theme } from "@/lib/content";
 import { RaycastScene, type RenderSettings } from "@/components/raycast-scene";
 import { CreatorSection } from "@/components/creator-section";
+import { RealGameShowcase } from "@/components/real-game-showcase";
 
 const defaultSettings: RenderSettings = { fov: 68, rays: 160, speed: 1.15, shading: true, minimap: true };
 
@@ -217,6 +218,8 @@ export function Showcase() {
                     )}
                   </div>
                 )}
+
+                {index === 4 && <RealGameShowcase copy={copy.lab.actualGame} />}
 
                 <div className="step-footnote"><span className="footnote-line" />{stage.visual}</div>
               </article>
