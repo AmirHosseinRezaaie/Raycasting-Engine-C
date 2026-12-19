@@ -33,4 +33,14 @@ build/
 *.zip
 *.tar.gz
 *.rar
+
+# Frontend workspace
+web/node_modules/
+web/.next/
+web/out/
+web/.turbo/
+web/tsconfig.tsbuildinfo
+
+# Local backups must never be committed
+backups/
 EOF
