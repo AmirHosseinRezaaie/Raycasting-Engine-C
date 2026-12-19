@@ -93,7 +93,7 @@ export const content = {
           { key: "H / Esc", action: "راهنما و خروج از بازی" },
         ],
         sourceCta: "مشاهده‌ی سورس موتور C",
-        footnote: "گالری بالا تصویرهای واقعی برنامه‌ی دسکتاپ است. محیط تعاملی کنار این بخش، نسخه‌ی آموزشی مرورگر است و فایل اجرایی C را داخل مرورگر اجرا نمی‌کند.",
+        footnote: "بازی بالا از همان سورس C با Emscripten و raylib برای WebAssembly کامپایل شده است. پیش‌نمایش و تنظیمات پایین‌تر همچنان آزمایشگاه آموزشی جداگانه‌ی مرورگر هستند.",
       },
     },
     creator: {
@@ -143,7 +143,7 @@ export const content = {
         { key: "H / Esc", action: "Show help and quit the game" },
       ],
       sourceCta: "Explore the C engine source",
-      footnote: "The gallery above shows the real desktop application. The interactive view beside this section is a browser-based teaching implementation; it does not run the C executable in the browser.",
+      footnote: "The game above is compiled from the same C source with Emscripten and raylib to WebAssembly. The preview and parameter controls below remain a separate browser-based teaching lab.",
     } },
     creator: { kicker: "The person behind the project", title: "Built with curiosity, mathematics, and C.", body: "I'm Amirhossein Rezaaie, a computer engineering student and full-stack developer. I built this engine from the ground up with C and raylib to understand computer graphics at a deeper level.", github: "GitHub", resume: "Resume", contact: "Get in touch", footer: "Built from the first line to the first ray, with C99 and raylib." },
     ui: { themeLight: "Light mode", themeDark: "Dark mode", online: "Interactive demo active", stage: "Stage", of: "of", c99: "C99 core", raylib: "raylib renderer", live: "Live view" },

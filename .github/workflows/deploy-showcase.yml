@@ -5,6 +5,17 @@ on:
     branches: [main]
     paths:
       - "web/**"
+      - "CMakeLists.txt"
+      - "main.c"
+      - "map.c"
+      - "map.h"
+      - "player.c"
+      - "player.h"
+      - "raycaster.c"
+      - "raycaster.h"
+      - "map_io.c"
+      - "map_io.h"
+      - "constants.h"
       - ".github/workflows/deploy-showcase.yml"
   workflow_dispatch:
 
@@ -23,6 +34,27 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Set up Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.15
+          actions-cache-folder: emsdk-cache
+
+      - name: Build the native C engine for the browser
+        run: |
+          cmake --version
+          ninja --version
+          emcmake cmake -S . -B build-web -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-web --parallel
+
+      - name: Verify WebAssembly artifacts
+        shell: bash
+        run: |
+          test -s web/public/game/raycaster.html
+          test -s web/public/game/raycaster.js
+          test -s web/public/game/raycaster.wasm
+          test -s web/public/game/raycaster.data
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

@@ -11,6 +11,8 @@ raycaster
 # Custom maps (user generated)
 custom_map.txt
 *.txt
+!web/game/default_map.txt
+!CMakeLists.txt
 
 # IDE settings
 .vscode/
@@ -40,6 +42,7 @@ web/.next/
 web/out/
 web/.turbo/
 web/tsconfig.tsbuildinfo
+.tools/
 
 # Local backups must never be committed
 backups/

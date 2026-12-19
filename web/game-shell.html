@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101611" />
+    <title>Raycasting Engine · C / WebAssembly</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #101611; color: #eaf0e4; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+      body { display: grid; grid-template-rows: auto 1fr auto; padding: 10px; gap: 9px; }
+      .game-top, .game-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; color: #aab8a5; font-size: 11px; }
+      .game-top strong { color: #c6f18c; letter-spacing: .12em; font-size: 10px; }
+      #status { color: #aab8a5; }
+      #status.error { color: #ff9a8f; }
+      #game-frame { min-height: 0; position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid #354337; border-radius: 9px; background: #080d09; }
+      canvas.emscripten { display: block; width: 100%; height: 100%; object-fit: contain; outline: none; image-rendering: auto; }
+      .game-bottom kbd { border: 1px solid #465447; border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; color: #d7e5cd; background: #1b261d; font: inherit; }
+      #fullscreen { border: 1px solid #465447; border-radius: 5px; padding: 5px 8px; color: #d7e5cd; background: #1b261d; cursor: pointer; }
+      @media (max-width: 560px) { body { padding: 5px; gap: 5px; } .game-top, .game-bottom { font-size: 9px; } .game-bottom .desktop-hint { display: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="game-top"><strong>RAYCASTER / C99 → WASM</strong><span id="status">Preparing WebAssembly…</span></header>
+    <main id="game-frame"><canvas class="emscripten" id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas></main>
+    <footer class="game-bottom"><span class="desktop-hint"><kbd>W A S D</kbd> move · <kbd>← →</kbd> rotate · <kbd>M</kbd> editor · <kbd>H</kbd> help</span><span>Map changes are saved in this browser.</span><button id="fullscreen" type="button">Fullscreen</button></footer>
+    <script>
+      var statusNode = document.getElementById("status");
+      var Module = {
+        canvas: document.getElementById("canvas"),
+        setStatus: function (message) {
+          statusNode.textContent = message || "Running · C engine / WebAssembly";
+          statusNode.classList.remove("error");
+        },
+        monitorRunDependencies: function (left) {
+          if (left) statusNode.textContent = "Loading engine… " + left;
+        },
+        onRuntimeInitialized: function () { statusNode.textContent = "Live · native C engine"; },
+        printErr: function (message) {
+          statusNode.textContent = String(message).slice(0, 180);
+          statusNode.classList.add("error");
+        }
+      };
+      document.getElementById("fullscreen").addEventListener("click", function () {
+        var frame = document.getElementById("game-frame");
+        if (frame.requestFullscreen) frame.requestFullscreen();
+      });
+      document.getElementById("game-frame").addEventListener("pointerdown", function () {
+        Module.canvas.focus();
+      });
+    </script>
+    {{{ SCRIPT }}}
+  </body>
+</html>

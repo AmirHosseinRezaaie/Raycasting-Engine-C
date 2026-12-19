@@ -7,6 +7,13 @@
 #include "player.h"
 #include "raycaster.h"
 
+static int is_wall_cell(int x, int y)
+{
+    if (x < 0 || x >= MAP_WIDTH || y < 0 || y >= MAP_HEIGHT)
+        return 1;
+    return world_map[x][y] != EMPTY_VALUE;
+}
+
 void draw_help_screen(void)
 {
     DrawRectangle(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, (Color){0, 0, 0, 200});
@@ -96,9 +103,9 @@ int main(void)
             {
                 float new_x = player_pos[0] + player_dir[0] * move_speed;
                 float new_y = player_pos[1] + player_dir[1] * move_speed;
-                if (world_map[(int)new_x][(int)player_pos[1]] == 0)
+                if (!is_wall_cell((int)new_x, (int)player_pos[1]))
                     player_pos[0] = new_x;
-                if (world_map[(int)player_pos[0]][(int)new_y] == 0)
+                if (!is_wall_cell((int)player_pos[0], (int)new_y))
                     player_pos[1] = new_y;
             }
 
@@ -106,9 +113,9 @@ int main(void)
             {
                 float new_x = player_pos[0] - player_dir[0] * move_speed;
                 float new_y = player_pos[1] - player_dir[1] * move_speed;
-                if (world_map[(int)new_x][(int)player_pos[1]] == 0)
+                if (!is_wall_cell((int)new_x, (int)player_pos[1]))
                     player_pos[0] = new_x;
-                if (world_map[(int)player_pos[0]][(int)new_y] == 0)
+                if (!is_wall_cell((int)player_pos[0], (int)new_y))
                     player_pos[1] = new_y;
             }
 
@@ -140,9 +147,9 @@ int main(void)
                 float perp_y = -player_dir[0];
                 float new_x = player_pos[0] + perp_x * move_speed;
                 float new_y = player_pos[1] + perp_y * move_speed;
-                if (world_map[(int)new_x][(int)player_pos[1]] == 0)
+                if (!is_wall_cell((int)new_x, (int)player_pos[1]))
                     player_pos[0] = new_x;
-                if (world_map[(int)player_pos[0]][(int)new_y] == 0)
+                if (!is_wall_cell((int)player_pos[0], (int)new_y))
                     player_pos[1] = new_y;
             }
 
@@ -152,9 +159,9 @@ int main(void)
                 float perp_y = player_dir[0];
                 float new_x = player_pos[0] + perp_x * move_speed;
                 float new_y = player_pos[1] + perp_y * move_speed;
-                if (world_map[(int)new_x][(int)player_pos[1]] == 0)
+                if (!is_wall_cell((int)new_x, (int)player_pos[1]))
                     player_pos[0] = new_x;
-                if (world_map[(int)player_pos[0]][(int)new_y] == 0)
+                if (!is_wall_cell((int)player_pos[0], (int)new_y))
                     player_pos[1] = new_y;
             }
         }
@@ -177,7 +184,7 @@ int main(void)
                     printf("Failed to load map!\n");
             }
             
-             if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) || IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))
+            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) || IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))
             {
                 int mouse_x = GetMouseX();
                 int mouse_y = GetMouseY();
@@ -189,7 +196,11 @@ int main(void)
                     int player_cell_x = (int)player_pos[0];
                     int player_cell_y = (int)player_pos[1];
                     
-                    if (map_x == player_cell_x && map_y == player_cell_y)
+                    if (map_x == 0 || map_x == MAP_WIDTH - 1 || map_y == 0 || map_y == MAP_HEIGHT - 1)
+                    {
+                        printf("Cannot edit the outer boundary wall! (%d, %d)\n", map_x, map_y);
+                    }
+                    else if (map_x == player_cell_x && map_y == player_cell_y)
                     {
                         printf("Cannot place/remove wall on player position! (%d, %d)\n", map_x, map_y);
                     }

@@ -52,6 +52,7 @@ void render_raycast_scene(void)
         int hit = 0;
         int side = 0;
 
+        /* Stop safely if a malformed/custom map has no enclosing wall. */
         while (hit == 0)
         {
             if (side_dist_x < side_dist_y)
@@ -65,6 +66,12 @@ void render_raycast_scene(void)
                 side_dist_y += delta_dist_y;
                 map_y += step_y;
                 side = 1;
+            }
+
+            if (map_x < 0 || map_x >= MAP_WIDTH || map_y < 0 || map_y >= MAP_HEIGHT)
+            {
+                hit = 1;
+                break;
             }
 
             if (world_map[map_x][map_y] > 0)

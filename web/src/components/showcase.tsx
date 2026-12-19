@@ -10,6 +10,7 @@ import { content, type Language, type Theme } from "@/lib/content";
 import { RaycastScene, type RenderSettings } from "@/components/raycast-scene";
 import { CreatorSection } from "@/components/creator-section";
 import { RealGameShowcase } from "@/components/real-game-showcase";
+import { LiveCGame } from "@/components/live-c-game";
 
 const defaultSettings: RenderSettings = { fov: 68, rays: 160, speed: 1.15, shading: true, minimap: true };
 
@@ -185,6 +186,8 @@ export function Showcase() {
                 </ul>
 
                 {index === 4 && (
+                  <>
+                  <LiveCGame language={language} />
                   <div className="playground-panel">
                     <div className="playground-heading"><SlidersHorizontal size={17} /><strong>{copy.lab.title}</strong><button onClick={resetSettings} className="reset-button"><RotateCcw size={13} />{copy.lab.reset}</button></div>
                     <div className="range-grid">
@@ -217,6 +220,7 @@ export function Showcase() {
                       </div>
                     )}
                   </div>
+                  </>
                 )}
 
                 {index === 4 && <RealGameShowcase copy={copy.lab.actualGame} />}
