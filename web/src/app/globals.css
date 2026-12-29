@@ -170,21 +170,48 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 
 .live-c-game { margin: 22px 0 17px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line)); border-radius: 13px; background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 6%, var(--surface)), var(--surface) 58%); }
 .live-c-game-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 17px 17px 13px; }
+.live-c-game-heading-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
 .live-c-game-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: Arial, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .6px; }
 .live-c-game-kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
 .live-c-game-heading h3 { margin: 9px 0 0; color: var(--text); font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 27px); line-height: 1.5; }
 .live-c-game-heading p { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.9; }
 .live-c-game-chip { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--accent); background: var(--surface); font-family: Arial, sans-serif; font-size: 9px; font-weight: 700; }
+.live-c-game-fullscreen { display: inline-flex; min-height: 32px; align-items: center; justify-content: center; gap: 6px; padding: 5px 9px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--text); background: var(--surface-soft); cursor: pointer; font-size: 10px; font-weight: 700; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+.live-c-game-fullscreen:hover { border-color: var(--accent); color: var(--accent); }
 .live-c-game-frame-wrap { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 600px; overflow: hidden; border-block: 1px solid var(--line-strong); background: #101611; }
 .live-c-game-frame { display: block; width: 100%; height: 100%; border: 0; background: #101611; }
+.live-c-game-unavailable { display: grid; min-height: 260px; place-content: center; justify-items: center; gap: 12px; padding: 28px; border-block: 1px solid var(--line); color: var(--muted); background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 10%, #101611), #101611 72%); text-align: center; }
+.live-c-game-unavailable > svg { color: var(--accent); }
+.live-c-game-unavailable strong { color: #eaf0e4; font-size: 15px; }
+.live-c-game-unavailable p { max-width: 470px; margin: 0; font-size: 11px; line-height: 1.9; }
+.live-c-game-unavailable button { display: inline-flex; align-items: center; gap: 7px; margin-top: 5px; padding: 8px 12px; border: 1px solid #53634f; border-radius: 7px; color: #dcebd1; background: #1b291d; cursor: pointer; font: inherit; font-size: 10px; }
 .live-c-game-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px 0; color: var(--muted); font-size: 9px; }
 .live-c-game-keys { display: inline-flex; flex: 0 0 auto; gap: 4px; }
 .live-c-game-keys kbd { padding: 3px 5px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px; color: var(--accent); background: var(--surface); font-family: Arial, sans-serif; font-size: 8px; }
+.live-c-game-device-hints { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; padding: 11px 14px 14px; color: var(--muted); font-size: 9px; }
+.live-c-game-device-hints span { display: inline-flex; align-items: center; gap: 6px; }
+.live-c-game-device-hints svg { color: var(--accent); }
 .live-c-game-open { display: inline-flex; align-items: center; gap: 6px; margin: 10px 14px 13px; color: var(--accent); font-size: 9px; font-weight: 700; }
 .live-c-game-open:hover { text-decoration: underline; }
+.live-c-game:fullscreen { display: flex; width: 100vw; height: 100dvh; max-width: none; flex-direction: column; margin: 0; padding: clamp(8px, 1.8vw, 22px); border: 0; border-radius: 0; background: var(--page); }
+.live-c-game:fullscreen .live-c-game-heading { flex: 0 0 auto; padding: 8px 4px 12px; }
+.live-c-game:fullscreen .live-c-game-frame-wrap { width: 100%; max-height: none; min-height: 0; flex: 1 1 auto; aspect-ratio: auto; }
+.live-c-game:fullscreen .live-c-game-frame { height: 100%; }
+.live-c-game:fullscreen .live-c-game-footer { flex: 0 0 auto; padding-top: 12px; }
+.live-c-game:fullscreen .live-c-game-device-hints { flex: 0 0 auto; }
+.live-c-game:fullscreen .live-c-game-open { display: none; }
 
 .real-game-showcase { margin-top: 28px; padding: 18px; border: 1px solid var(--line-strong); border-radius: 13px; background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 5%, var(--surface)), var(--surface) 48%); }
 .real-game-intro { display: grid; gap: 12px; }
+.game-missions { margin: 20px 0 23px; padding: 17px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--accent) 4%, var(--surface)); }
+.game-missions-heading > span { color: var(--accent); font-family: Arial, sans-serif; font-size: 8px; font-weight: 800; letter-spacing: 1.1px; }
+.game-missions-heading h4 { margin: 5px 0 14px; color: var(--text); font-size: clamp(17px, 2vw, 21px); }
+.game-mission-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.game-mission-card { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 7px; padding: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.game-mission-icon { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 8px; color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.game-mission-number { color: var(--muted); font-family: Arial, sans-serif; font-size: 7px; font-weight: 800; letter-spacing: .8px; }
+.game-mission-card strong { color: var(--text); font-size: 12px; line-height: 1.7; }
+.game-mission-card p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.9; }
 .real-game-kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-family: Arial, var(--font-body); font-size: 9px; font-weight: 700; letter-spacing: .65px; }
 .real-game-kicker .live-dot { width: 6px; height: 6px; }
 .real-game-intro h3 { margin: 12px 0 0; font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 29px); line-height: 1.5; }
@@ -337,8 +364,15 @@ html[dir="ltr"] .step-number { margin-left: 0; }
   .real-game-gallery { gap: 8px; }
   .real-game-controls, .real-game-native-card { padding: 10px; }
   .live-c-game-heading { padding: 12px; }
+  .game-mission-grid { grid-template-columns: 1fr; }
+  .game-mission-card { display: grid; grid-template-columns: 34px 1fr; column-gap: 9px; align-items: center; }
+  .game-mission-icon { grid-row: span 2; }
+  .game-mission-card p { grid-column: 2; }
   .live-c-game-footer { align-items: flex-start; flex-direction: column; }
   .live-c-game-chip { font-size: 8px; }
+  .live-c-game-heading-actions { gap: 5px; }
+  .live-c-game-fullscreen { min-height: 30px; padding-inline: 7px; font-size: 9px; }
+  .live-c-game-device-hints { justify-content: flex-start; gap: 8px 12px; }
   .creator-section { padding: 70px 21px 14px; }
   .creator-photo-wrap { width: min(82%, 280px); }
   .creator-copy h2 { font-size: 36px; }
@@ -347,6 +381,12 @@ html[dir="ltr"] .step-number { margin-left: 0; }
   .creator-links a { padding-inline: 9px; font-size: 10px; }
   .site-footer { flex-wrap: wrap; justify-content: space-between; padding-block: 17px; }
   .site-footer p { order: 3; width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .live-c-game-heading-actions { flex-direction: column; align-items: flex-end; }
+  .live-c-game-heading { gap: 8px; }
+  .live-c-game-heading h3 { font-size: 18px; }
 }
 
 @media (min-width: 521px) and (max-width: 820px) {

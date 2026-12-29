@@ -69,6 +69,13 @@ export const content = {
         editor: "ویرایشگر دوبعدی · نقشه‌ی اصلی",
         help: "راهنمای کنترل‌های بازی",
         capture: "CAPTURED FROM RAYCASTER.EXE",
+        missionsEyebrow: "قدم بعدی تو",
+        missionsTitle: "سه راه برای ساختن دنیای خودت.",
+        missions: [
+          { title: "راهت را در هزارتو پیدا کن", body: "در راهروها حرکت کن، به طرفین برو و دوربین را بچرخان تا جهان را از نگاه اول‌شخص تجربه کنی." },
+          { title: "طراح مرحله شو", body: "با کلید M وارد ویرایش نقشه شو؛ دیوار اضافه کن، مسیر باز کن و تغییراتت را در نمای سه‌بعدی ببین." },
+          { title: "دنیای خودت را نگه دار", body: "با F5 نقشه را ذخیره و با F9 دوباره بارگذاری کن. نقشه در همین مرورگر و دستگاه باقی می‌ماند." },
+        ],
         controlsTitle: "کنترل‌های نسخه‌ی دسکتاپ",
         controls: [
           { key: "W / S", action: "حرکت به جلو و عقب" },
@@ -119,6 +126,13 @@ export const content = {
       editor: "2D map editor · original maze",
       help: "In-game control guide",
       capture: "CAPTURED FROM RAYCASTER.EXE",
+      missionsEyebrow: "YOUR NEXT MOVE",
+      missionsTitle: "Three ways to make this world your own.",
+      missions: [
+        { title: "Explore the maze", body: "Find your route through the corridors. Move, strafe and turn to experience the world in first person." },
+        { title: "Become the level designer", body: "Press M to edit the map. Add walls, open paths and watch your changes reshape the 3D view." },
+        { title: "Keep your creation", body: "Save your layout with F5 and bring it back with F9. Your map stays in this browser on this device." },
+      ],
       controlsTitle: "Desktop game controls",
       controls: [
         { key: "W / S", action: "Move forward and backward" },

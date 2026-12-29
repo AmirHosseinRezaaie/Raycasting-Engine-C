@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Camera, Gamepad2, Keyboard, Monitor } from "lucide-react";
+import { ArrowUpRight, Camera, Compass, Gamepad2, Keyboard, Map, Monitor, Save } from "lucide-react";
 import type { Copy } from "@/lib/content";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
@@ -20,6 +20,33 @@ export function RealGameShowcase({ copy }: { copy: Copy["lab"]["actualGame"] }) 
           <p>{copy.body}</p>
         </div>
         <span className="real-game-stamp"><Camera size={14} />{copy.capture}</span>
+      </div>
+
+      <div className="game-missions" aria-label={copy.missionsTitle}>
+        <div className="game-missions-heading">
+          <span>{copy.missionsEyebrow}</span>
+          <h4>{copy.missionsTitle}</h4>
+        </div>
+        <div className="game-mission-grid">
+          <article className="game-mission-card">
+            <span className="game-mission-icon"><Compass size={18} /></span>
+            <span className="game-mission-number">01 / EXPLORE</span>
+            <strong>{copy.missions[0].title}</strong>
+            <p>{copy.missions[0].body}</p>
+          </article>
+          <article className="game-mission-card">
+            <span className="game-mission-icon"><Map size={18} /></span>
+            <span className="game-mission-number">02 / CREATE</span>
+            <strong>{copy.missions[1].title}</strong>
+            <p>{copy.missions[1].body}</p>
+          </article>
+          <article className="game-mission-card">
+            <span className="game-mission-icon"><Save size={18} /></span>
+            <span className="game-mission-number">03 / KEEP</span>
+            <strong>{copy.missions[2].title}</strong>
+            <p>{copy.missions[2].body}</p>
+          </article>
+        </div>
       </div>
 
       <div className="real-game-gallery">
